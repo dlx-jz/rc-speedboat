@@ -8,7 +8,7 @@ A 3D-printable, centre-console radio-controlled speedboat hull, 740 mm long, for
 
 > **Concept only.** Fit, balance and collisions are checked on the computer. Nothing has been sliced, printed or floated yet. Weights and float figures are estimates.
 
-> **The outboard is not included.** The dark one in the pictures is a stand-in that shows the space it needs.
+> **The outboard is not included.** The dark one in the pictures is a stand-in that shows the space it needs. A matching 3D-printable design, also an untested concept, is in [RC Outboard](https://github.com/dlx-jz/rc-outboard).
 
 ## Rev A
 
