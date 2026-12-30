@@ -1,0 +1,69 @@
+# RC Speedboat
+
+A 3D-printable, centre-console radio-controlled speedboat hull, 740 mm long, for a single outboard motor. It has a V-shaped bottom with lifting strakes, an open cockpit, a sealed space below the floor and a notched stern. The print files fit a 220 x 220 x 220 mm printer such as the Flashforge Adventurer 5M.
+
+![Finished speedboat](docs/view-finished.png)
+
+> **Concept only.** Fit, balance and collisions are checked on the computer. Nothing has been sliced, printed or floated yet. Weights and float figures are estimates.
+
+> **The outboard is not included.** The dark one in the pictures is a stand-in that shows the space it needs.
+
+## Rev A
+
+| | Estimate |
+|---|---|
+| Length / width | 740 / 209 mm (about 885 mm with an outboard) |
+| Weight ready to run | about 3.2 kg, assuming a 0.69 kg outboard and a 0.5 kg battery |
+| Balance point | 215 mm from the stern |
+| Water level at rest | 65 mm above the keel at the stern; the cockpit floor is at 67 mm |
+| Sealed space below the floor | about 5.4 litres |
+| Steering | 1 standard servo turning the outboard |
+| Battery | 1 x 4S LiPo, up to 139 x 47 x 39 mm |
+| Filament | 1.45 kg grey PETG, 0.2 kg copper PETG |
+
+![Inside layout](docs/view-inside.png)
+![Stern](docs/view-stern.png)
+![Underneath](docs/view-below.png)
+![Exploded view](docs/view-exploded.png)
+
+## What's here
+
+- [`docs/build-guide.md`](docs/build-guide.md): print settings, parts to buy, assembly, first tests and sources
+- `models/print-parts/`: 17 STL files, already turned the right way up and named by filament
+- `models/rc-speedboat-rev-A-print-parts.zip`: the same files in one download
+- `models/rc-speedboat-rev-A.step`: editable model for FreeCAD and other CAD apps. Parts named `BUY_` are stand-ins for bought hardware.
+- `models/rc-speedboat-rev-A-complete.stl`: the whole boat, for viewing
+- `cad/`: the Python (CadQuery) scripts that generate everything
+
+## Rebuild or change it
+
+```
+cd cad
+pip install -r requirements.txt
+python build.py             # build all parts, writes mesh.pkl
+python check.py float wet   # weight, balance and roll with water in the cockpit
+python check.py float dry   # the same with the cockpit kept dry
+python check.py hit         # collisions and printer fit
+python export.py            # print-ready STL files in out/
+python step.py              # STEP file in out/
+python render.py view-finished
+```
+
+Main sizes are at the top of `cad/cad.py`.
+
+## Before you build
+
+- Choose the outboard first. Its weight and bracket decide how the stern sits. The floor is only about 2 mm above the water at the stern when stopped.
+- `outboard_plate` is solid in the middle so you can drill it to match your bracket.
+- Fit the four plate nuts before gluing hull 1 to hull 2. They cannot be reached later.
+- LiPo batteries and open propellers can injure you. Test on the stand first, with hands clear.
+
+## Credit
+
+Original CAD, styled after the boat in a [Tremendous Marine RC video](https://www.youtube.com/shorts/nK_s9z9nXkc). This project is not affiliated with them and contains none of their files.
+
+If you build one or spot a mistake, open an issue.
+
+## Licence
+
+[MIT](LICENSE)
