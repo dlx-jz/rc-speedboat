@@ -1,5 +1,7 @@
 # RC Speedboat
 
+[![Release](https://img.shields.io/github/v/release/dlx-jz/rc-speedboat?include_prereleases)](https://github.com/dlx-jz/rc-speedboat/releases) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
+
 A 3D-printable, centre-console radio-controlled speedboat hull, 740 mm long, for a single outboard motor. It has a V-shaped bottom with lifting strakes, an open cockpit, a sealed space below the floor and a notched stern. The print files fit a 220 x 220 x 220 mm printer such as the Flashforge Adventurer 5M.
 
 ![Finished speedboat](docs/view-finished.png)
@@ -63,6 +65,17 @@ Main sizes are at the top of `cad/cad.py`.
 Original CAD, styled after the boat in a [Tremendous Marine RC video](https://www.youtube.com/shorts/nK_s9z9nXkc). This project is not affiliated with them and contains none of their files.
 
 If you build one or spot a mistake, open an issue.
+
+## Help wanted
+
+This is an early design and pull requests are welcome. Most useful right now:
+
+- Print and assembly reports, even for one part
+- Float tests, above all the water level at the stern
+- Outboards that fit the transom plate, with weight and hole pattern
+- Hull shape ideas from people who run fast boats
+
+Start with the [open issues](https://github.com/dlx-jz/rc-speedboat/issues) or read [CONTRIBUTING.md](CONTRIBUTING.md). A star helps others find the project.
 
 ## Licence
 
