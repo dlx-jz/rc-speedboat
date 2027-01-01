@@ -1,4 +1,4 @@
-import pickle,numpy as np,trimesh,math
+import pickle,numpy as np,trimesh,math,os
 D=pickle.load(open('mesh.pkl','rb')); M,K,O=D['parts'],D['kit'],D['outer']
 # masses g : PETG 1.27, LW-PLA foamed .6 ; thin shells solid, thick slabs = 2 walls + infill
 PET,LW=1.27,.60; I=[]
@@ -51,4 +51,4 @@ for i,a in enumerate(keys):
 print('collisions',n)
 for k,m in M.items():
     e=sorted(m.extents); 
-    if e[2]>218 : print('TOO BIG',k,e)
+    if e[2]>(250 if os.environ.get('PRINTER','').lower()=='x2d' else 218): print('TOO BIG',k,e)

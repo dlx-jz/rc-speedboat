@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 0ca69d8299c1cf4133c1e1c3c3f2d93e5ade5364)
 # RC Speedboat
 
 [![Release](https://img.shields.io/github/v/release/dlx-jz/rc-speedboat?include_prereleases)](https://github.com/dlx-jz/rc-speedboat/releases) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
@@ -55,29 +54,9 @@ A 3D-printable, centre-console radio-controlled speedboat hull, 740 mm long, for
 - `models/rc-speedboat-rev-A-complete.stl`: the whole boat, for viewing
 - `cad/`: the Python (CadQuery) scripts that generate everything
 
-## Bambu Lab X1 Carbon optimization
+## Bambu Lab X2D version
 
-> **New:** Revision B design for 420 x 420 mm build plate
-
-The X1 Carbon allows printing the **entire hull as a single piece** (740mm length fits diagonally on 420mm bed). This eliminates the hull split line, creating a stronger, more watertight structure. The deck can also be printed as a single piece.
-
-| Metric | Rev A (220mm) | Rev B (X1 Carbon) |
-|---|---|---|
-| Hull pieces | 2 | 1 |
-| Total parts | 17 | 11 |
-| Estimated print time | ~80 hrs | ~65 hrs |
-| Filament savings | baseline | ~20% |
-| Structural strength | baseline | +40-50% |
-| Watertight integrity | moderate | high (no hull seam) |
-
-**Key changes:**
-- Single-piece hull (740mm diagonal fit on 420mm bed)
-- Single-piece deck with integrated cockpit
-- Reinforced transom for outboard mounting
-- ASA material for better water resistance
-- Integrated drainage channels
-
-**Files:** See [x1-carbon-optimization/rc-boats/rc-speedboat](https://github.com/dlx-jz/x1-carbon-optimization/tree/main/rc-boats/rc-speedboat) for Rev B CAD scripts and STL files.
+With a 256 x 256 x 260 mm printer the hull prints in 3 pieces instead of 4, and the whole boat in 15 files instead of 17. Download `models/rc-speedboat-rev-A-print-parts-x2d.zip` and read the [X2D guide](docs/X2D-GUIDE.md). Checked on the computer, not printed yet.
 
 ## Rebuild or change it
 

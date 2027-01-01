@@ -1,8 +1,9 @@
 """Centre-console outboard speedboat, rev A. x=0 transom, +x forward, y port, z up from keel. mm."""
-import cadquery as cq, numpy as np, math
+import cadquery as cq, numpy as np, math, os
+X2D=os.environ.get('PRINTER','').lower()=='x2d'      # PRINTER=x2d: fewer, longer hull pieces for a 256 x 256 x 260 mm printer
 from scipy.interpolate import PchipInterpolator as P
 V=cq.Vector
-T=1.6; TL=1.2; SOLE=67.; LOA=740.; SEG=[0,200,400,580,740]; NOTCH=(52.,80.); TB=10.
+T=1.6; TL=1.2; SOLE=67.; LOA=740.; SEG=[0,247,494,740] if X2D else [0,200,400,580,740]; BK=SEG[-2]; NOTCH=(52.,80.); TB=10.
 def box(x0,x1,y0,y1,z0,z1): return cq.Solid.makeBox(x1-x0,y1-y0,z1-z0,V(x0,y0,z0))
 def cyl(p,d,r,h): return cq.Solid.makeCylinder(r,h,V(*p),V(*d))
 def xz(p,y0,y1): return cq.Workplane('XZ',origin=(0,y1,0)).polyline(p).close().extrude(y1-y0).val()
@@ -41,7 +42,7 @@ cx=lambda x:float(np.interp(x,[p[0] for p in CK],[p[1] for p in CK]))
 COCK=plan(CK,SOLE,200)
 TUB=plan([(-1,CK[0][1]+TL)]+[(x,y+TL) for x,y in CK]+[(603.5,8)],SOLE-T,200)    # cockpit plus its own wall
 VOID=cav(T).cut(box(-5,4,-130,130,-20,200)).cut(box(-5,TB,-50,50,-20,200)).cut(TUB)
-VOID=VOID.cut(xz([(612,150),(700,62),(700,150)],-130,130)).cut(box(580,580+T,-130,130,-20,200))
+VOID=VOID.cut(xz([(612,150),(700,62),(700,150)],-130,130)).cut(box(BK,BK+T,-130,130,-20,200))
 hull=OUT.cut(COCK).fuse(box(3,TB,-NOTCH[0]-4,NOTCH[0]+4,SOLE-1,96)).cut(VOID).cut(box(-1,TB+1,-NOTCH[0],NOTCH[0],NOTCH[1],200))
 # ---- battery hatch: raised rim on the cockpit floor, front end tapered so it prints without support ----
 HX0,HX1,HW=218.,388.,31.
@@ -62,10 +63,12 @@ for i,(a,b) in enumerate(zip(SEG[:-1],SEG[1:])): prt[f'hull_{i+1}']=hull.interse
 def ring(x0,x1,o=.35):
     z=SOLE-T-o; r=cav(T+o).cut(cav(T+o+2.6)).fuse(cav(T+o).intersect(box(0,700,-130,130,z-2.6,z)))
     r=r.intersect(box(x0,x1,-130,130,-20,z)); return r.cut(plan([(HX0-3,HW+3),(HX1+4,HW+3)],SOLE-9,SOLE))
-prt['joint_ring_1']=ring(189,211); prt['joint_ring_2']=ring(389,411,.75); prt['joint_ring_3']=ring(564,579.8,1.0)
+if X2D: prt['joint_ring_1']=ring(236,258).cut(box(221,363,-24,24,12.7,60)); prt['joint_ring_2']=ring(478,493.8,1.0)
+else: prt['joint_ring_1']=ring(189,211); prt['joint_ring_2']=ring(389,411,.75); prt['joint_ring_3']=ring(564,579.8,1.0)
 # battery cradle, profile runs along the boat
 bt=box(221,363,-27.5,27.5,0,23).cut(box(212,372,-24,24,13,60)).cut(box(234,272,-17,17,-5,60)).cut(box(312,350,-17,17,-5,60)).intersect(cav(T+.75))
 for x in(244,322): bt=bt.cut(box(x,x+18,-40,40,8.8,11.2))
+if X2D: bt=bt.cut(cav(T-.1).cut(cav(T+3.35)).intersect(box(235,259,-130,130,-20,60)))   # notch over joint ring 1
 prt['battery_cradle']=bt; kit['battery_4S']=box(222.5,361.5,-23.5,23.5,13.2,52.5)
 # outboard plate: slots allow 14 mm of height adjustment, centre left solid for your bracket's holes
 mp=box(-6,0,-42,42,14,69)
