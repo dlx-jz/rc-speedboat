@@ -5,7 +5,9 @@ successfully downloaded text file (SHA: 0ca69d8299c1cf4133c1e1c3c3f2d93e5ade5364
 
 A 3D-printable, centre-console radio-controlled speedboat hull, 740 mm long, for a single outboard motor. It has a V-shaped bottom with lifting strakes, an open cockpit, a sealed space below the floor and a notched stern. The print files fit a 220 x 220 x 220 mm printer such as the Flashforge Adventurer 5M.
 
-![Finished speedboat](docs/view-finished.png)
+[![The speedboat turning through 360 degrees](docs/media/spin-360.gif)](docs/media/spin-360.mp4)
+
+<sub>Computer render, full 360° turn. [Watch in HD](docs/media/spin-360.mp4)</sub>
 
 > **Concept only.** Fit, balance and collisions are checked on the computer. Nothing has been sliced, printed or floated yet. Weights and float figures are estimates.
 
@@ -24,10 +26,25 @@ A 3D-printable, centre-console radio-controlled speedboat hull, 740 mm long, for
 | Battery | 1 x 4S LiPo, up to 139 x 47 x 39 mm |
 | Filament | 1.45 kg grey PETG, 0.2 kg copper PETG |
 
-![Inside layout](docs/view-inside.png)
-![Stern](docs/view-stern.png)
-![Underneath](docs/view-below.png)
-![Exploded view](docs/view-exploded.png)
+## See it come apart
+
+[![The speedboat coming apart and going back together](docs/media/take-apart.gif)](docs/media/take-apart.mp4)
+
+<sub>How the printed parts fit together. [Watch in HD](docs/media/take-apart.mp4)</sub>
+
+## Gallery
+
+| Bow | Stern |
+|---|---|
+| ![Bow](docs/media/bow.png) | ![Stern](docs/media/stern.png) |
+
+| Deck | Inside layout |
+|---|---|
+| ![Deck](docs/media/deck.png) | ![Inside layout](docs/view-inside.png) |
+
+| Underneath | Hatches off | Side |
+|---|---|---|
+| ![Underneath](docs/view-below.png) | ![Hatches off](docs/view-open.png) | ![Side](docs/view-side.png) |
 
 ## What's here
 
