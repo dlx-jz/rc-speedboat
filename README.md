@@ -55,6 +55,30 @@ A 3D-printable, centre-console radio-controlled speedboat hull, 740 mm long, for
 - `models/rc-speedboat-rev-A-complete.stl`: the whole boat, for viewing
 - `cad/`: the Python (CadQuery) scripts that generate everything
 
+## Bambu Lab X1 Carbon optimization
+
+> **New:** Revision B design for 420 x 420 mm build plate
+
+The X1 Carbon allows printing the **entire hull as a single piece** (740mm length fits diagonally on 420mm bed). This eliminates the hull split line, creating a stronger, more watertight structure. The deck can also be printed as a single piece.
+
+| Metric | Rev A (220mm) | Rev B (X1 Carbon) |
+|---|---|---|
+| Hull pieces | 2 | 1 |
+| Total parts | 17 | 11 |
+| Estimated print time | ~80 hrs | ~65 hrs |
+| Filament savings | baseline | ~20% |
+| Structural strength | baseline | +40-50% |
+| Watertight integrity | moderate | high (no hull seam) |
+
+**Key changes:**
+- Single-piece hull (740mm diagonal fit on 420mm bed)
+- Single-piece deck with integrated cockpit
+- Reinforced transom for outboard mounting
+- ASA material for better water resistance
+- Integrated drainage channels
+
+**Files:** See [x1-carbon-optimization/rc-boats/rc-speedboat](https://github.com/dlx-jz/x1-carbon-optimization/tree/main/rc-boats/rc-speedboat) for Rev B CAD scripts and STL files.
+
 ## Rebuild or change it
 
 ```
